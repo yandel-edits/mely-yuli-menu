@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mely & Yuli - Coffee Fashion</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+        :root { 
+            --verde-oliva: #5C6B4B; --beige: #F3E9DC; --cafe-oscuro: #3E2723; --rosa-batido: #E8A2A8; --blanco: #FFFFFF; --sombra: rgba(0,0,0,0.1); 
+        }
+        
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background-color: var(--beige); color: var(--cafe-oscuro); background-image: radial-gradient(var(--blanco) 1px, transparent 1px); background-size: 20px 20px; }
+        
+        /* Header */
+        header { background-color: var(--verde-oliva); color: var(--beige); text-align: center; padding: 30px 10px; position: relative; border-bottom: 5px solid var(--rosa-batido); box-shadow: 0 4px 10px var(--sombra); }
+        
+        /* AQUÍ ESTÁ EL AJUSTE DEL LOGO */
+        .logo-img { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            border: 2px solid var(--beige); 
+            background-color: transparent; 
+            object-fit: cover; 
+            margin-bottom: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        header h1 { margin: 0; font-family: 'Playfair Display', serif; font-size: 32px; letter-spacing: 2px;}
+        header p { margin: 5px 0 0 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--rosa-batido); font-weight: 600;}
+        
+        /* Ofertas */
+        .ofertas-container { display: none; margin: 20px 15px; }
+        .oferta-item { text-align: center; padding: 15px; border-radius: 12px; font-weight: 600; font-size: 15px; margin-bottom: 10px; position: relative;}
+        .oferta-dia { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #d81b60; box-shadow: 0 4px 15px rgba(216, 27, 96, 0.2); border: 2px dashed #d81b60; }
+        .oferta-especial { background: linear-gradient(45deg, #a8e6cf 0%, #dcedc1 100%); color: #2d6a4f; box-shadow: 0 4px 15px rgba(45, 106, 79, 0.2); border: 2px dashed #2d6a4f; }
+        
+        /* Galería */
+        .galeria-wrapper { position: relative; max-width: 800px; margin: 20px auto 0; display: flex; align-items: center; }
+        .galeria-fotos { display: flex; overflow-x: auto; gap: 15px; padding: 20px 15px; scrollbar-width: none; scroll-behavior: smooth; }
+        .galeria-fotos::-webkit-scrollbar { display: none; }
+        .galeria-fotos img { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); border: 3px solid var(--blanco); flex-shrink: 0; }
+        .btn-scroll { position: absolute; background: rgba(255,255,255,0.8); border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10; display: flex; justify-content: center; align-items: center; color: var(--verde-oliva); }
+        .btn-izq { left: 0; }
+        .btn-der { right: 0; }
+        
+        /* Tarjeta de Fidelidad */
+        .tarjeta-fidelidad { background: linear-gradient(135deg, var(--verde-oliva) 0%, #404b32 100%); color: var(--beige); margin: 30px auto; padding: 30px 20px; border-radius: 20px; text-align: center; max-width: 500px; box-shadow: 0 8px 20px var(--sombra); }
+        .tarjeta-fidelidad h3 { margin-top: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; color: var(--blanco);}
+        .tarjeta-fidelidad p { font-size: 14px; color: #dcdcdc; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;}
+        .sellos { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;}
+        .sello { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px dashed var(--beige); display: flex; justify-content: center; align-items: center; font-weight: bold; color: var(--beige); }
+        .sello.activo { background: var(--rosa-batido); color: var(--cafe-oscuro); border: 2px solid var(--blanco); }
+        
+        /* Botones generales */
+        .btn { background: var(--beige); color: var(--verde-oliva); border: none; padding: 12px 20px; border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 14px; margin: 5px; transition: 0.2s; }
+        .btn-rosa { background: var(--rosa-batido); color: var(--cafe-oscuro); }
+        .btn-rosa:hover { background: #d68e94; }
+        
+        /* Menú y Cartel */
+        .contenedor-menu { max-width: 600px; margin: 0 auto; padding: 10px 20px 40px; }
+        .cartel-menu { text-align: center; font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 600; letter-spacing: 6px; color: var(--cafe-oscuro); margin: 10px 0 30px 0; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .cartel-menu::before, .cartel-menu::after { content: "❖"; font-size: 20px; color: var(--rosa-batido); }
+
+        .seccion-desplegable { background: var(--blanco); border-radius: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px var(--sombra); overflow: hidden; }
+        .seccion-titulo { background-color: var(--verde-oliva); color: var(--blanco); padding: 18px 20px; font-family: 'Playfair Display', serif; font-size: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+        .seccion-titulo:hover { background-color: #4a573c; }
+        .seccion-titulo .flecha { font-size: 14px; transition: transform 0.3s; }
+        .seccion-contenido { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; padding: 0 15px; background: #fff; }
+        .seccion-contenido.abierto { max-height: 3000px; padding-bottom: 15px; transition: max-height 0.5s ease-in; }
+        .seccion-titulo.abierto .flecha { transform: rotate(180deg); }
+        
+        .producto { padding: 12px 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .producto:last-child { border-bottom: none; }
+        .producto-nombre { font-weight: 600; font-size: 15px; color: var(--cafe-oscuro); }
+        .producto-precio { font-weight: 600; color: var(--verde-oliva); background-color: var(--beige); padding: 5px 12px; border-radius: 20px; font-size: 14px; white-space: nowrap; }
+        
+        /* Footer */
+        .footer-info { text-align: center; font-size: 13px; color: var(--verde-oliva); margin-bottom: 60px; line-height: 1.8; font-weight: 600; }
+        .footer-info h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cafe-oscuro); margin-bottom: 10px; }
+        .admin-btn { position: fixed; bottom: 15px; right: 15px; background: var(--blanco); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: var(--verde-oliva); font-size: 20px; text-decoration: none; opacity: 0.3; z-index: 999; cursor: pointer; }
+        
+        /* Modales */
+        .modal-admin { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-contenido { background: var(--blanco); padding: 25px; border-radius: 20px; width: 90%; max-width: 450px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .modal-contenido h2 { margin-top: 0; color: var(--verde-oliva); font-family: 'Playfair Display', serif; text-align: center;}
+        
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid var(--beige); overflow-x: auto; gap: 5px; }
+        .tab-btn { flex: 1; background: #f0f0f0; border: none; padding: 12px 10px; font-weight: 600; color: #888; cursor: pointer; font-size: 12px; white-space: nowrap; border-radius: 8px 8px 0 0; transition: all 0.2s; }
+        .tab-btn.active { color: var(--verde-oliva); background: var(--beige); border-bottom: 3px solid var(--verde-oliva); font-weight: 700; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .modal-contenido label { display: block; text-align: left; margin-top: 15px; font-size: 13px; font-weight: 600; color: var(--cafe-oscuro);}
+        .modal-contenido input, .modal-contenido select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        .modal-contenido button { background: var(--verde-oliva); color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; margin-top: 20px; font-weight: 600; cursor: pointer; }
+        .btn-cerrar { background: #ccc !important; color: #333 !important; margin-top: 10px !important;}
+        
+        .lista-clientes { margin-top: 20px; text-align: left; font-size: 12px; border-collapse: collapse; width: 100%; }
+        .lista-clientes th { background: var(--beige); padding: 8px; border-bottom: 2px solid #ddd; }
+        .lista-clientes td { padding: 8px; border-bottom: 1px solid #eee; vertical-align: middle;}
+        .badge-sellos { background: var(--verde-oliva); color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+        
+        /* Lista del cajero: Tarjetas */
+        .lista-cajero { max-height: 250px; overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .item-cajero { display: flex; flex-direction: column; background: #fafafa; border: 1px solid #ddd; border-radius: 12px; padding: 12px; }
+        .item-cajero-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .item-cajero-nombre { font-weight: 600; font-size: 14px; color: var(--cafe-oscuro); word-break: break-word; }
+        .item-cajero-sellos { font-size: 12px; background: var(--verde-oliva); color: var(--blanco); padding: 3px 8px; border-radius: 12px; font-weight: 600; white-space: nowrap; }
+        .btn-sello-cajero { background: var(--rosa-batido); border: none; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; color: var(--cafe-oscuro); width: 100%; transition: 0.2s; }
+        .btn-sello-cajero:hover { background: #d68e94; }
+        .badge-completo { background: #4CAF50; color: white; text-align: center; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; width: 100%; }
+
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-btn { background: var(--verde-oliva); color: white; padding: 6px 12px; font-size: 11px; border: none; cursor: pointer; border-radius: 5px; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: #f9f9f9; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 5px; overflow: hidden;}
+        .dropdown-content button { width: 100%; text-align: left; padding: 10px; border: none; background: none; cursor: pointer; font-size: 11px; margin: 0; border-radius: 0; color: #333;}
+        .dropdown-content button:hover { background-color: #ddd; }
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .btn-eliminar { background: #333; color: white; border: none; padding: 5px 8px; border-radius: 5px; font-size: 10px; cursor: pointer; width: auto; margin: 0; }
+        .btn-eliminar-oferta { background: #ff5252; color: white; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11px; cursor: pointer; margin-left: 10px; }
+        
+        .seccion-admin { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid #eee; }
+        .item-oferta-admin { display: flex; justify-content: space-between; align-items: center; background: white; padding: 8px; border-radius: 5px; margin-bottom: 5px; font-size: 12px; border: 1px solid #ddd;}
+
+        .input-group { position: relative; display: flex; align-items: center; width: 100%; margin-top: 5px; gap: 6px; }
+        .input-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; }
+        .toggle-password { display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 11px; color: #666; white-space: nowrap; margin: 0; padding: 0; background: none; border: none; width: auto; height: auto; min-width: 0; }
+        .toggle-password input[type="checkbox"] { width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: var(--verde-oliva); }
+
+        .btn-anadir-cliente { background: var(--rosa-batido); color: var(--cafe-oscuro); border: none; padding: 10px 15px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; margin-bottom: 10px; }
+
+        @media (min-width: 768px) {
+            .galeria-fotos img { width: 250px; height: 250px; }
+            .btn-scroll { width: 45px; height: 45px; font-size: 25px; }
+            .tarjeta-fidelidad { max-width: 600px; }
+            .cartel-menu { font-size: 50px; }
+            .logo-img { width: 140px; height: 140px; } /* Logo un poco más grande en PC */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.jpg" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+        <h1>MELY & YULI</h1>
+        <p>Coffee Fashion - Life & Coff</p>
+    </header>
+    
+    <div class="ofertas-container" id="ofertasContainer">
+        <div class="oferta-item oferta-dia" id="ofertaDia"></div>
+        <div id="contenedorOfertasEspeciales"></div>
+    </div>
+    <!-- Galería -->
+<div class="galeria-wrapper">
+    <button class="btn-scroll btn-izq" onclick="scrollGaleria(-1)">&#10094;</button>
+    <div class="galeria-fotos" id="galeria">
+        <img src="foto1.jpg" alt="Menú Coffee Shop">
+        <img src="foto2.jpg" alt="Café Capuchino">
+        <img src="foto3.jpg" alt="Batido de Frutos Rojos">
+        <img src="foto4.jpg" alt="Café y Waffles">
+        <img src="foto5.jpg" alt="Frapuccinos">
+    </div>
+    <button class="btn-scroll btn-der" onclick="scrollGaleria(1)">&#10095;</button>
+</div>
+
+<!-- TARJETA DE FIDELIDAD -->
+<div class="tarjeta-fidelidad">
+    <h3>Tarjeta de Fidelidad</h3>
+    <p>Acumula 10 sellos y obtén un premio gratis 🎁</p>
+    <div class="sellos" id="contenedorSellos"></div>
+    <button class="btn btn-rosa" onclick="abrirModalCajeroLogin()">+ Colocar Sello (Cajero)</button>
+</div>
+
+<!-- MENÚ PRINCIPAL -->
+<div class="contenedor-menu">
+    <div class="cartel-menu">MENÚ</div>
+
+    <div class="seccion-desplegable">
+        <div class="seccion-titulo" onclick="toggleSeccion(this)"><span>Cafés</span><span class="flecha">▼</span></div>
+        <div class="seccion-contenido"><div id="listaCafes"></div></div>
+    </div>
+
+    <div class="seccion-desplegable">
+        <div class="seccion-titulo" onclick="toggleSeccion(this)"><span>Lattes</span><span class="flecha">▼</span></div>
+        <div class="seccion-contenido"><div id="listaLattes"></div></div>
+    </div>
+
+    <div class="seccion-desplegable">
+        <div class="seccion-titulo" onclick="toggleSeccion(this)"><span>Batidos</span><span class="flecha">▼</span></div>
+        <div class="seccion-contenido"><div id="listaBatidos"></div></div>
+    </div>
+
+    <div class="seccion-desplegable">
+        <div class="seccion-titulo" onclick="toggleSeccion(this)"><span>Frapuccinos</span><span class="flecha">▼</span></div>
+        <div class="seccion-contenido"><div id="listaFrapuccinos"></div></div>
+    </div>
+</div>
+
+<div class="footer-info">
+    <h3>¿Dónde encontrarnos?</h3>
+    <p>📍 164A entre 307 y 309 #37010, Lugardita, Boyeros</p>
+    <p>🕒 Todos los días: 10Am - 7:30Pm</p>
+    <p>📸 Instagram: @m_ycoffeeshoopp</p>
+</div>
+
+<a class="admin-btn" onclick="abrirAdmin()">⚙️</a>
+<!-- PANEL ADMINISTRADOR -->
+<div class="modal-admin" id="modalAdmin">
+    <div class="modal-contenido">
+        <h2>Panel de Control</h2>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="cambiarTab('editar', event)">Menú</button>
+            <button class="tab-btn" onclick="cambiarTab('clientes', event)">Fidelidad</button>
+            <button class="tab-btn" onclick="cambiarTab('vip', event)">VIP</button>
+            <button class="tab-btn" onclick="cambiarTab('db', event)">Base de Datos</button>
+            <button class="tab-btn" onclick="cambiarTab('config', event)">Config</button>
+        </div>
+        
+        <div id="tab-editar" class="tab-content active">
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Oferta del Día:</label>
+                <input type="text" id="inputOferta" placeholder="Ej: 2x1 en batidos...">
+                <button onclick="eliminarOfertaDia()" class="btn-eliminar" style="margin-top:5px; width:100%;">Eliminar Oferta del Día</button>
+            </div>
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Ofertas Especiales:</label>
+                <input type="text" id="inputOfertaEspecial" placeholder="Ej: Nuevo Frapuccino...">
+                <button onclick="agregarOfertaEspecial()" style="background: var(--rosa-batido);">+ Agregar Oferta Especial</button>
+                <div id="listaOfertasEspecialesAdmin" style="margin-top:10px;"></div>
+                <button onclick="limpiarTodasOfertasEspeciales()" class="btn-eliminar" style="margin-top:10px; width:100%; background: #d81b60;">🗑️ Limpiar TODAS las Ofertas Especiales</button>
+            </div>
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Añadir Producto:</label>
+                <select id="selectTipoNuevoProducto">
+                    <option value="cafe">Café</option>
+                    <option value="latte">Latte</option>
+                    <option value="batido">Batido</option>
+                    <option value="frapuccino">Frapuccino</option>
+                </select>
+                <input type="text" id="inputNombreNuevoProducto" placeholder="Nombre...">
+                <input type="number" id="inputPrecioNuevoProducto" placeholder="Precio...">
+                <button onclick="agregarProducto()" style="background: var(--rosa-batido);">+ Agregar</button>
+            </div>
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Modificar / Eliminar Producto:</label>
+                <select id="selectProductoAdmin"></select>
+                <input type="number" id="inputNuevoPrecio" placeholder="Nuevo precio...">
+                <button onclick="modificarProductoAdmin()" style="background: var(--verde-oliva); margin-top: 10px;">Actualizar Precio</button>
+                <button onclick="eliminarProducto()" class="btn-eliminar" style="margin-top: 10px; width:100%;">Eliminar Producto</button>
+            </div>
+        </div>
+
+        <div id="tab-clientes" class="tab-content">
+            <button class="btn-anadir-cliente" onclick="abrirModalAnadirCliente()">+ Añadir Cliente</button>
+            <input type="text" id="buscadorClientes" placeholder="🔍 Buscar cliente..." oninput="renderizarTablaClientes()" style="margin-bottom: 10px;">
+            <div id="contenedorTablaClientes"></div>
+        </div>
+
+        <div id="tab-vip" class="tab-content">
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Añadir Cliente VIP:</label>
+                <input type="text" id="inputNombreVIP" placeholder="Nombre del cliente...">
+                <button onclick="agregarVIP()" style="background: var(--rosa-batido);">+ Añadir VIP</button>
+            </div>
+            <input type="text" id="buscadorVIP" placeholder="🔍 Buscar VIP..." oninput="renderizarTablaVIP()" style="margin-top: 10px;">
+            <div id="contenedorTablaVIP"></div>
+        </div>
+
+        <div id="tab-db" class="tab-content">
+            <p style="font-size:12px; color:#777;">Historial completo de todos los clientes y sus visitas.</p>
+            <input type="text" id="buscadorDB" placeholder="🔍 Buscar en base de datos..." oninput="renderizarTablaDB()" style="margin-bottom: 10px;">
+            <div id="contenedorTablaDB" style="max-height: 400px; overflow-y: auto;"></div>
+            <button onclick="borrarTodoElHistorial()" class="btn-eliminar" style="margin-top: 15px; width: 100%;">🗑️ Borrar TODO el Historial</button>
+        </div>
+
+        <div id="tab-config" class="tab-content">
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Cambiar Clave del Cajero:</label>
+                <input type="password" id="inputNuevaClaveCajero" placeholder="Nueva clave...">
+                <button onclick="intentarCambiarClave('cajero')" style="background: var(--rosa-batido);">Actualizar Clave Cajero</button>
+            </div>
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Cambiar Clave de Administrador:</label>
+                <input type="password" id="inputNuevaClaveAdmin" placeholder="Nueva clave...">
+                <button onclick="intentarCambiarClave('admin')">Actualizar Clave Admin</button>
+            </div>
+            <div class="seccion-admin">
+                <label style="margin-top:0;">Cambiar Código Maestro:</label>
+                <input type="password" id="inputNuevoCodigoMaestro" placeholder="Nuevo código maestro...">
+                <button onclick="intentarCambiarClave('maestro')">Actualizar Código Maestro</button>
+            </div>
+        </div>
+
+        <button onclick="confirmarGuardado()" style="background: var(--verde-oliva); font-size: 16px; padding: 15px;">💾 Guardar cambios</button>
+        <button class="btn-cerrar" onclick="intentarCerrarAdmin()">Cerrar Panel</button>
+    </div>
+</div>
+
+<!-- MODAL CAJERO -->
+<div class="modal-admin" id="modalCajero">
+    <div class="modal-contenido">
+        <h2 id="tituloModalCajero">Acción</h2>
+        <div id="contenidoModalCajero"></div>
+        <button class="btn-cerrar" onclick="cerrarModalCajero()">Cancelar</button>
+    </div>
+</div>
+
+<!-- MODAL DE CONFIRMACIÓN / ALERTAS -->
+<div class="modal-admin" id="modalConfirmacion">
+    <div class="modal-contenido">
+        <h2 id="tituloModalConfirmacion">Mensaje</h2>
+        <div id="contenidoModalConfirmacion"></div>
+        <div id="botonesModalConfirmacion"></div>
+    </div>
+</div>
+    <script>
+// --- SEGURIDAD Y CONTRASEÑAS ---
+let claveCajero = localStorage.getItem('pass_cajero') || "coffewinner";
+let claveAdmin = localStorage.getItem('pass_admin') || "CoffeShopAdmin123";
+let codigoMaestro = localStorage.getItem('codigo_maestro') || "claveadmin123";
+
+let cambiosSinGuardar = false;
+
+// --- DATOS BASE ---
+const baseCafes = [
+    { nombre: "Espresso", precio: 400 }, { nombre: "Cortadito", precio: 500 },
+    { nombre: "Bombón", precio: 700 }, { nombre: "Capuccino", precio: 650 },
+    { nombre: "Capuccino extra canela", precio: 800 }, { nombre: "Capuccino Moka", precio: 800 },
+    { nombre: "Capuccino Vainilla", precio: 800 }, { nombre: "Capuccino Nutella", precio: 800 },
+    { nombre: "Dalgona", precio: 1700 }, { nombre: "Dalgona-vainilla", precio: 1800 },
+    { nombre: "Dalgona Maní", precio: 2000 }, { nombre: "Café español", precio: 1700 }
+];
+const baseLattes = [
+    { nombre: "Coffe-latte", precio: 1900 }, { nombre: "Latte nutella", precio: 1700 },
+    { nombre: "Latte moka", precio: 1650 }, { nombre: "Latte vainilla", precio: 1600 },
+    { nombre: "Latte frutos del bosque", precio: 1700 }, { nombre: "Latte banana", precio: 1550 },
+    { nombre: "Latte avellana", precio: 1700 }, { nombre: "Latte caramelo", precio: 1650 },
+    { nombre: "Latte canela", precio: 1700 }
+];
+const baseBatidos = [
+    { nombre: "Banana", precio: 2200 }, { nombre: "Avellana", precio: 2300 },
+    { nombre: "Frutos del bosque", precio: 2450 }, { nombre: "Choco-nutella", precio: 2400 },
+    { nombre: "Choco-canela", precio: 2300 }, { nombre: "Fresa-banana", precio: 2450 },
+    { nombre: "Fresa", precio: 2300 }, { nombre: "Maní", precio: 2600 }, 
+    { nombre: "Choco-maní", precio: 2600 }, { nombre: "Vainilla", precio: 2250 }, 
+    { nombre: "Choco-avellana", precio: 2450 }, { nombre: "Naranja piña", precio: 2300 },
+    { nombre: "Almendra", precio: 2300 }, { nombre: "Choco-Almendra", precio: 2450 }, 
+    { nombre: "✨ Mantecado", precio: 2300, nuevo: true }, 
+    { nombre: "✨ Pistacho", precio: 2300, nuevo: true }
+];
+const baseFrapuccinos = [
+    { nombre: "Frapuccino simple", precio: 2400 }, { nombre: "Frapu. Nutella", precio: 2400 },
+    { nombre: "Frapu. Frutos del bosque", precio: 2400 }, { nombre: "Frapu. Avellana-moka", precio: 2400 },
+    { nombre: "Frapu. Canela", precio: 2400 }, { nombre: "Frapu. Banana", precio: 2400 },
+    { nombre: "Frapu. Caramelo", precio: 2400 }, { nombre: "Frapu. Moka", precio: 2400 },
+    { nombre: "Frapu. Vainilla", precio: 2400 } 
+];
+
+let cafes = JSON.parse(localStorage.getItem('cafes_mely')) || baseCafes;
+let lattes = JSON.parse(localStorage.getItem('lattes_mely')) || baseLattes;
+let batidos = JSON.parse(localStorage.getItem('batidos_mely')) || baseBatidos;
+let frapuccinos = JSON.parse(localStorage.getItem('frapuccinos_mely')) || baseFrapuccinos;
+let clientesDB = JSON.parse(localStorage.getItem('clientes_mely')) || {};
+let clientesVIP = JSON.parse(localStorage.getItem('vip_mely')) || [];
+let ofertasEspeciales = JSON.parse(localStorage.getItem('ofertas_especiales_mely')) || [];
+
+// --- NUEVA FUNCIÓN PARA CARGAR DESDE GITHUB ---
+async function cargarDatosDesdeGitHub() {
+    try {
+        const urlJSON = 'https://TU-USUARIO.github.io/TU-REPO/datos.json';
+        const respuesta = await fetch(urlJSON + '?v=' + new Date().getTime()); // Evita caché vieja
+        if (respuesta.ok) {
+            const datos = await respuesta.json();
+            
+            if (datos.cafes) cafes = datos.cafes;
+            if (datos.lattes) lattes = datos.lattes;
+            if (datos.batidos) batidos = datos.batidos;
+            if (datos.frapuccinos) frapuccinos = datos.frapuccinos;
+            if (datos.ofertasEspeciales) ofertasEspeciales = datos.ofertasEspeciales;
+            
+            if (datos.oferta) localStorage.setItem('oferta_mely', datos.oferta);
+            else localStorage.removeItem('oferta_mely');
+            
+            // Guardamos en local para que funcione offline después
+            localStorage.setItem('cafes_mely', JSON.stringify(cafes));
+            localStorage.setItem('lattes_mely', JSON.stringify(lattes));
+            localStorage.setItem('batidos_mely', JSON.stringify(batidos));
+            localStorage.setItem('frapuccinos_mely', JSON.stringify(frapuccinos));
+            localStorage.setItem('ofertas_especiales_mely', JSON.stringify(ofertasEspeciales));
+            
+            renderizarProductos();
+            renderizarOfertas();
+        }
+    } catch (error) {
+        console.log("Modo offline o error de red. Usando datos guardados en el móvil.");
+    }
+}
+
+function mostrarModal(titulo, contenidoHTML, botonesHTML) {
+    document.getElementById('tituloModalConfirmacion').innerText = titulo;
+    document.getElementById('contenidoModalConfirmacion').innerHTML = contenidoHTML;
+    document.getElementById('botonesModalConfirmacion').innerHTML = botonesHTML;
+    document.getElementById('modalConfirmacion').style.display = 'flex';
+}
+function cerrarModalConfirmacion() { document.getElementById('modalConfirmacion').style.display = 'none'; }
+
+function mostrarAlerta(mensaje) {
+    mostrarModal("Notificación", `<p style="text-align:center; font-size:15px;">${mensaje}</p>`, `<button onclick="cerrarModalConfirmacion()" style="background: var(--verde-oliva);">Entendido</button>`);
+}
+
+function togglePassword(id, checkbox) {
+    const input = document.getElementById(id);
+    input.type = checkbox.checked ? "text" : "password";
+}
+
+function scrollGaleria(direccion) {
+    document.getElementById('galeria').scrollBy({ left: direccion * 250, behavior: 'smooth' });
+}
+
+function toggleSeccion(elemento) {
+    elemento.classList.toggle('abierto');
+    const contenido = elemento.nextElementSibling;
+    contenido.classList.toggle('abierto');
+}
+
+function renderizarProductos() {
+    const renderLista = (array, id) => {
+        document.getElementById(id).innerHTML = array.map(p => `
+            <div class="producto">
+                <span class="producto-nombre" ${p.nuevo ? 'style="color: var(--rosa-batido);"' : ''}>${p.nombre}</span>
+                <span class="producto-precio">$ ${p.precio.toLocaleString('es-ES')}</span>
+            </div>
+        `).join('');
+    };
+    renderLista(cafes, 'listaCafes'); renderLista(lattes, 'listaLattes'); renderLista(batidos, 'listaBatidos'); renderLista(frapuccinos, 'listaFrapuccinos');
+
+    const select = document.getElementById('selectProductoAdmin');
+    select.innerHTML = '<option value="">-- Selecciona un producto --</option>';
+    cafes.forEach((p, i) => select.innerHTML += `<option value="cafe_${i}">Café: ${p.nombre}</option>`);
+    lattes.forEach((p, i) => select.innerHTML += `<option value="latte_${i}">Latte: ${p.nombre}</option>`);
+    batidos.forEach((p, i) => select.innerHTML += `<option value="batido_${i}">Batido: ${p.nombre}</option>`);
+    frapuccinos.forEach((p, i) => select.innerHTML += `<option value="frap_${i}">Frapu: ${p.nombre}</option>`);
+}
+
+function renderizarOfertas() {
+    const oferta = localStorage.getItem('oferta_mely');
+    const contenedor = document.getElementById('ofertasContainer');
+    const contEsp = document.getElementById('contenedorOfertasEspeciales');
+    if (oferta || ofertasEspeciales.length > 0) {
+        contenedor.style.display = 'block';
+        document.getElementById('ofertaDia').style.display = oferta ? 'block' : 'none';
+        document.getElementById('ofertaDia').innerHTML = "🔥 " + (oferta || '');
+        contEsp.innerHTML = ofertasEspeciales.map(o => `<div class="oferta-item oferta-especial">🌟 ${o}</div>`).join('');
+    } else { contenedor.style.display = 'none'; }
+}
+
+let sellosActuales = 0;
+const metaSellos = 10;
+
+function actualizarSellos() {
+    const contenedor = document.getElementById('contenedorSellos');
+    contenedor.innerHTML = '';
+    for (let i = 0; i < metaSellos; i++) {
+        const div = document.createElement('div');
+        div.className = i < sellosActuales ? 'sello activo' : 'sello';
+        div.innerText = i + 1;
+        contenedor.appendChild(div);
+    }
+}
+// --- LÓGICA DEL CAJERO ---
+function abrirModalCajeroLogin() {
+    document.getElementById('tituloModalCajero').innerText = "Acceso Cajero";
+    document.getElementById('contenidoModalCajero').innerHTML = `
+        <label>Ingresa la clave del cajero:</label>
+        <div class="input-group">
+            <input type="password" id="inputClaveCajero" placeholder="Clave...">
+            <label class="toggle-password" title="Mostrar contraseña">
+                <input type="checkbox" onchange="togglePassword('inputClaveCajero', this)"> Ver
+            </label>
+        </div>
+        <button onclick="verificarClaveCajero()">Entrar</button>
+    `;
+    document.getElementById('modalCajero').style.display = 'flex';
+}
+
+function verificarClaveCajero() {
+    const input = document.getElementById('inputClaveCajero');
+    if (input.value === claveCajero) { mostrarPanelCajeroUnificado(); } 
+    else { input.value = ""; mostrarAlerta("Clave de cajero incorrecta. Intenta de nuevo."); }
+}
+
+function mostrarPanelCajeroUnificado() {
+    document.getElementById('tituloModalCajero').innerText = "Panel de Cajero";
+    document.getElementById('contenidoModalCajero').innerHTML = `
+        <div class="seccion-admin" style="margin-top:0; background: #fff; border: 1px solid var(--beige);">
+            <label style="margin-top:0;">Registrar Cliente Nuevo:</label>
+            <input type="text" id="nuevoNombreCajero" placeholder="Nombre del cliente...">
+            <input type="text" id="nuevoConsumoCajero" placeholder="¿Qué consumió hoy?" style="margin-top:5px;">
+            <button onclick="guardarNuevoCliente()" style="background: var(--rosa-batido); margin-top: 10px;">+ Registrar y Dar 2 Sellos</button>
+        </div>
+        
+        <label style="margin-top: 20px;">Clientes Registrados:</label>
+        <input type="text" id="buscadorCajero" placeholder="🔍 Buscar nombre..." oninput="filtrarListaCajero()" style="margin-bottom: 10px;">
+        <div class="lista-cajero" id="listaContenedorCajero"></div>
+    `;
+    document.getElementById('modalCajero').style.display = 'flex';
+    renderizarListaCajero();
+}
+
+function renderizarListaCajero() {
+    const contenedor = document.getElementById('listaContenedorCajero');
+    const clientes = Object.keys(clientesDB).sort();
+    
+    if (clientes.length > 0) {
+        contenedor.innerHTML = clientes.map(nombre => {
+            const sellos = clientesDB[nombre].sellos;
+            let botonHTML = sellos < metaSellos 
+                ? `<button class="btn-sello-cajero" onclick="agregarSelloDesdePanel('${nombre}')">+ Añadir Sello</button>` 
+                : `<div class="badge-completo">Completo</div>`;
+            
+            return `
+                <div class="item-cajero" data-nombre="${nombre.toLowerCase()}">
+                    <div class="item-cajero-header">
+                        <span class="item-cajero-nombre">${nombre}</span>
+                        <span class="item-cajero-sellos">${sellos} / ${metaSellos}</span>
+                    </div>
+                    ${botonHTML}
+                </div>
+            `;
+        }).join('');
+    } else {
+        contenedor.innerHTML = `<p style="text-align:center; font-size:12px; color:#777; margin: 10px 0;">No hay clientes registrados.</p>`;
+    }
+}
+
+function filtrarListaCajero() {
+    const busqueda = document.getElementById('buscadorCajero').value.toLowerCase();
+    const items = document.querySelectorAll('.item-cajero');
+    items.forEach(item => {
+        const nombre = item.getAttribute('data-nombre');
+        item.style.display = nombre.includes(busqueda) ? 'flex' : 'none';
+    });
+}
+
+function guardarNuevoCliente() {
+    const nombre = document.getElementById('nuevoNombreCajero').value.trim();
+    const consumo = document.getElementById('nuevoConsumoCajero').value.trim();
+    
+    if(!nombre) return mostrarAlerta("Escribe el nombre del cliente.");
+    if(clientesDB[nombre]) return mostrarAlerta("Ese cliente ya está registrado.");
+
+    const fecha = new Date().toLocaleString('es-ES');
+    clientesDB[nombre] = { sellos: 2, historial: [] };
+    if (consumo) clientesDB[nombre].historial.push({ fecha: fecha, consumo: consumo });
+    
+    localStorage.setItem('clientes_mely', JSON.stringify(clientesDB));
+    mostrarAlerta(`Cliente ${nombre} registrado con 2 sellos de bienvenida.`);
+    
+    document.getElementById('nuevoNombreCajero').value = '';
+    document.getElementById('nuevoConsumoCajero').value = '';
+    document.getElementById('buscadorCajero').value = '';
+    renderizarListaCajero();
+}
+
+function agregarSelloDesdePanel(nombre) {
+    const consumo = prompt(`¿Qué consumió ${nombre} hoy?`);
+    if (consumo === null) return; 
+    if (!consumo.trim()) return mostrarAlerta("Debes indicar el consumo.");
+
+    if (clientesDB[nombre].sellos < metaSellos) {
+        const fecha = new Date().toLocaleString('es-ES');
+        clientesDB[nombre].sellos++;
+        clientesDB[nombre].historial.push({ fecha: fecha, consumo: consumo.trim() });
+        localStorage.setItem('clientes_mely', JSON.stringify(clientesDB));
+        mostrarAlerta(`Sello añadido a ${nombre}. Total: ${clientesDB[nombre].sellos}/${metaSellos}`);
+        renderizarListaCajero();
+    }
+}
+
+function cerrarModalCajero() { document.getElementById('modalCajero').style.display = 'none'; }
+
+// --- LÓGICA DEL ADMIN (PARTE 1) ---
+function abrirModalAnadirCliente() {
+    mostrarModal(
+        "Añadir Cliente (Admin)",
+        `<label>Nombre del cliente:</label><input type="text" id="nombreClienteAdmin" placeholder="Ej: Juan Pérez">
+         <label>Consumo inicial (opcional):</label><input type="text" id="consumoClienteAdmin" placeholder="Ej: Batido de Fresa">
+         <label>Sellos iniciales:</label>
+         <select id="sellosInicialesAdmin"><option value="0">0 sellos</option><option value="1">1 sello</option><option value="2" selected>2 sellos (Por defecto)</option><option value="3">3 sellos</option><option value="4">4 sellos</option><option value="5">5 sellos</option><option value="6">6 sellos</option><option value="7">7 sellos</option><option value="8">8 sellos</option><option value="9">9 sellos</option><option value="10">10 sellos</option></select>`,
+        `<button onclick="guardarClienteDesdeAdmin()" style="background: var(--rosa-batido);">Guardar Cliente</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`
+    );
+}
+
+function guardarClienteDesdeAdmin() {
+    const nombre = document.getElementById('nombreClienteAdmin').value.trim();
+    const consumo = document.getElementById('consumoClienteAdmin').value.trim();
+    const sellos = parseInt(document.getElementById('sellosInicialesAdmin').value);
+
+    if (!nombre) return mostrarAlerta("Escribe el nombre del cliente.");
+    if (clientesDB[nombre]) return mostrarAlerta("Ese cliente ya existe en la base de datos.");
+
+    clientesDB[nombre] = { sellos: sellos, historial: [] };
+    if (consumo) clientesDB[nombre].historial.push({ fecha: new Date().toLocaleString('es-ES'), consumo: consumo });
+    cambiosSinGuardar = true;
+    cerrarModalConfirmacion();
+    renderizarTablaClientes();
+    mostrarAlerta(`Cliente "${nombre}" añadido. Recuerda GUARDAR LOS CAMBIOS abajo.`);
+}
+
+function cambiarTab(tab, event) {
+    if (cambiosSinGuardar) {
+        if (!confirm(`Tienes cambios sin guardar. ¿Deseas ir a la pestaña "${tab.toUpperCase()}" sin guardar?`)) { return; }
+    }
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    if(event) event.target.classList.add('active');
+
+    if (tab === 'clientes') renderizarTablaClientes();
+    else if (tab === 'vip') renderizarTablaVIP();
+    else if (tab === 'editar') renderizarListaOfertasAdmin();
+    else if (tab === 'db') renderizarTablaDB();
+}
+
+function renderizarTablaClientes() {
+    const contenedor = document.getElementById('contenedorTablaClientes');
+    const busqueda = document.getElementById('buscadorClientes').value.toLowerCase();
+    const clientes = Object.keys(clientesDB).filter(c => c.toLowerCase().includes(busqueda));
+    if (clientes.length === 0) { contenedor.innerHTML = "<p>No hay clientes registrados o no coinciden con la búsqueda.</p>"; return; }
+    
+    let html = `<table class="lista-clientes"><tr><th>Cliente</th><th>Sellos</th><th>Acciones</th></tr>`;
+    clientes.forEach(nombre => {
+        const datos = clientesDB[nombre];
+        const esVIP = clientesVIP.includes(nombre);
+        let htmlAcciones = `
+        <div class="dropdown">
+            <button class="dropdown-btn">Opciones ▼</button>
+            <div class="dropdown-content">
+                <button onclick="marcarCambio('reiniciar', '${nombre}')">🔄 Reiniciar</button>
+                <button onclick="marcarCambio('eliminar', '${nombre}')" style="color: red;">🗑️ Eliminar</button>`;
+        if (!esVIP) { htmlAcciones += `<button onclick="agregarClienteVip('${nombre}')" style="color: #b8860b;">⭐ Hacer VIP</button>`; } 
+        else { htmlAcciones += `<button style="color: #888; cursor: default;">⭐ Ya es VIP</button>`; }
+        htmlAcciones += `</div></div>`;
+        
+        html += `<tr><td>${nombre}</td><td><span class="badge-sellos">Sellos: ${datos.sellos} / ${metaSellos}</span></td><td>${htmlAcciones}</td></tr>`;
+    });
+    contenedor.innerHTML = html + `</table>`;
+}
+
+function marcarCambio(accion, nombre) {
+    if (accion === 'reiniciar') {
+        if(confirm(`¿Reiniciar los sellos de ${nombre} a 0?`)) { clientesDB[nombre].sellos = 0; cambiosSinGuardar = true; renderizarTablaClientes(); }
+    } else if (accion === 'eliminar') {
+        if(confirm(`¿ELIMINAR a ${nombre} permanentemente de la base de datos?`)) { delete clientesDB[nombre]; cambiosSinGuardar = true; renderizarTablaClientes(); }
+    }
+}
+
+function agregarClienteVip(nombre) {
+    mostrarModal("Hacer Cliente VIP", `<p>¿Estás seguro que deseas hacer VIP a <b>${nombre}</b>?</p><label>Contraseña de Administrador:</label><div class="input-group"><input type="password" id="passConfirmVip" placeholder="Contraseña..."><label class="toggle-password" title="Mostrar contraseña"><input type="checkbox" onchange="togglePassword('passConfirmVip', this)"> Ver</label></div>`, `<button onclick="confirmarVip('${nombre}')">Confirmar y Hacer VIP</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function confirmarVip(nombre) {
+    const input = document.getElementById('passConfirmVip');
+    if (input.value === claveAdmin) {
+        if (clientesVIP.includes(nombre)) { cerrarModalConfirmacion(); return mostrarAlerta(`"${nombre}" ya está en la lista VIP.`); }
+        clientesVIP.push(nombre); cambiosSinGuardar = true; renderizarTablaClientes(); cerrarModalConfirmacion(); mostrarAlerta(`${nombre} ahora es VIP. Recuerda GUARDAR LOS CAMBIOS abajo.`);
+    } else { input.value = ""; mostrarAlerta("Contraseña incorrecta."); }
+}
+
+function renderizarTablaDB() {
+    const contenedor = document.getElementById('contenedorTablaDB');
+    const busqueda = document.getElementById('buscadorDB').value.toLowerCase();
+    const clientes = Object.keys(clientesDB).filter(c => c.toLowerCase().includes(busqueda));
+    if (clientes.length === 0) { contenedor.innerHTML = "<p>No hay registros que coincidan.</p>"; return; }
+    
+    let html = `<table class="lista-clientes"><tr><th>Cliente</th><th>Historial</th><th>Acción</th></tr>`;
+    clientes.forEach(nombre => {
+        const datos = clientesDB[nombre];
+        let btnVIP = clientesVIP.includes(nombre) ? `<button class="dropdown-btn" style="background: #ccc; color:#333; width:100%; cursor:default;">⭐ VIP</button>` : `<button class="dropdown-btn" style="background: #b8860b; width:100%;" onclick="agregarClienteVip('${nombre}')">⭐ Hacer VIP</button>`;
+        
+        let historialHTML = "<ul style='margin:0; padding-left:15px; font-size:11px;'>";
+        if (datos.historial && datos.historial.length > 0) { datos.historial.slice(-2).reverse().forEach(h => { historialHTML += `<li>${h.fecha.split(',')[0]}: ${h.consumo}</li>`; }); } 
+        else { historialHTML += "<li>Sin visitas</li>"; }
+        historialHTML += "</ul>";
+
+        html += `<tr><td><strong>${nombre}</strong></td><td>${historialHTML}</td><td>${btnVIP}</td></tr>`;
+    });
+    contenedor.innerHTML = html + `</table>`;
+}
+
+function borrarTodoElHistorial() {
+    mostrarModal("Borrar TODO el Historial", `<p style="color:red; font-weight:bold;">¡CUIDADO! Esto borrará el historial de visitas de TODOS los clientes.</p><p>Los sellos actuales se mantendrán, pero se perderán las fechas y consumos.</p><label>Ingresa el CÓDIGO MAESTRO para autorizar:</label><div class="input-group"><input type="password" id="codigoBorrarHistorial" placeholder="Código maestro..."><label class="toggle-password" title="Mostrar contraseña"><input type="checkbox" onchange="togglePassword('codigoBorrarHistorial', this)"> Ver</label></div>`, `<button onclick="confirmarBorrarHistorial()" style="background: #d81b60;">Borrar Historial Definitivamente</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function confirmarBorrarHistorial() {
+    const input = document.getElementById('codigoBorrarHistorial');
+    if (input.value === codigoMaestro) {
+        Object.keys(clientesDB).forEach(nombre => { clientesDB[nombre].historial = []; });
+        cambiosSinGuardar = true; renderizarTablaDB(); cerrarModalConfirmacion(); mostrarAlerta("Historial borrado. Recuerda GUARDAR LOS CAMBIOS abajo.");
+    } else { input.value = ""; mostrarAlerta("Código maestro incorrecto."); }
+}
+function renderizarTablaVIP() {
+    const contenedor = document.getElementById('contenedorTablaVIP');
+    const busqueda = document.getElementById('buscadorVIP').value.toLowerCase();
+    const vipsFiltrados = clientesVIP.filter(c => c.toLowerCase().includes(busqueda));
+    if (vipsFiltrados.length === 0) { contenedor.innerHTML = "<p style='font-size:12px;'>No hay clientes VIP o no coinciden.</p>"; return; }
+    
+    let html = `<table class="lista-clientes"><tr><th>Cliente VIP</th><th>Acción</th></tr>`;
+    vipsFiltrados.forEach(nombre => {
+        const indexReal = clientesVIP.indexOf(nombre);
+        html += `<tr><td>⭐ ${nombre}</td><td><button class="btn-eliminar" onclick="eliminarVIP(${indexReal})">Eliminar</button></td></tr>`;
+    });
+    contenedor.innerHTML = html + `</table>`;
+}
+
+function agregarVIP() {
+    const nombre = document.getElementById('inputNombreVIP').value.trim();
+    if(!nombre) return mostrarAlerta("Escribe un nombre válido.");
+    if(clientesVIP.includes(nombre)) return mostrarAlerta("Ese cliente ya está en la lista VIP.");
+    mostrarModal("Añadir VIP", `<label>Contraseña de Administrador:</label><div class="input-group"><input type="password" id="passNuevoVip" placeholder="Contraseña..."><label class="toggle-password" title="Mostrar contraseña"><input type="checkbox" onchange="togglePassword('passNuevoVip', this)"> Ver</label></div>`, `<button onclick="confirmarNuevoVip('${nombre}')">Confirmar</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function confirmarNuevoVip(nombre) {
+    const input = document.getElementById('passNuevoVip');
+    if (input.value === claveAdmin) {
+        if (clientesVIP.includes(nombre)) { cerrarModalConfirmacion(); return mostrarAlerta(`"${nombre}" ya está en la lista VIP.`); }
+        clientesVIP.push(nombre); document.getElementById('inputNombreVIP').value = ''; cambiosSinGuardar = true; renderizarTablaVIP(); cerrarModalConfirmacion(); mostrarAlerta(`${nombre} añadido a VIP. Recuerda GUARDAR LOS CAMBIOS.`);
+    } else { input.value = ""; mostrarAlerta("Contraseña incorrecta."); }
+}
+
+function eliminarVIP(index) {
+    if(confirm(`¿Quitar a ${clientesVIP[index]} de los VIP?`)) { clientesVIP.splice(index, 1); cambiosSinGuardar = true; renderizarTablaVIP(); }
+}
+
+function eliminarOfertaDia() {
+    if(confirm("¿Eliminar la Oferta del Día?")) { localStorage.removeItem('oferta_mely'); document.getElementById('inputOferta').value = ''; renderizarOfertas(); cambiosSinGuardar = true; }
+}
+
+function agregarOfertaEspecial() {
+    const nueva = document.getElementById('inputOfertaEspecial').value.trim();
+    if(!nueva) return mostrarAlerta("Escribe la oferta especial.");
+    ofertasEspeciales.push(nueva); document.getElementById('inputOfertaEspecial').value = ''; renderizarOfertas(); renderizarListaOfertasAdmin(); cambiosSinGuardar = true;
+}
+
+function eliminarOfertaEspecial(index) {
+    if(confirm("¿Eliminar esta oferta especial?")) { ofertasEspeciales.splice(index, 1); renderizarOfertas(); renderizarListaOfertasAdmin(); cambiosSinGuardar = true; }
+}
+
+function limpiarTodasOfertasEspeciales() {
+    if(ofertasEspeciales.length === 0) return mostrarAlerta("No hay ofertas especiales para limpiar.");
+    if(confirm("¿Estás seguro de que deseas eliminar TODAS las ofertas especiales?")) { ofertasEspeciales = []; renderizarOfertas(); renderizarListaOfertasAdmin(); cambiosSinGuardar = true; }
+}
+
+function renderizarListaOfertasAdmin() {
+    const cont = document.getElementById('listaOfertasEspecialesAdmin');
+    if (ofertasEspeciales.length === 0) { cont.innerHTML = ''; return; }
+    cont.innerHTML = ofertasEspeciales.map((o, i) => `<div class="item-oferta-admin"><span>🌟 ${o}</span><button class="btn-eliminar-oferta" onclick="eliminarOfertaEspecial(${i})">Eliminar</button></div>`).join('');
+}
+
+function agregarProducto() {
+    const tipo = document.getElementById('selectTipoNuevoProducto').value;
+    const nombre = document.getElementById('inputNombreNuevoProducto').value.trim();
+    const precio = parseInt(document.getElementById('inputPrecioNuevoProducto').value);
+    
+    if (!nombre || isNaN(precio)) return mostrarAlerta("Escribe un nombre y precio válido.");
+    const nuevoProd = { nombre: nombre, precio: precio, nuevo: true };
+    
+    if (tipo === 'cafe') cafes.push(nuevoProd); else if (tipo === 'latte') lattes.push(nuevoProd); else if (tipo === 'batido') batidos.push(nuevoProd); else if (tipo === 'frapuccino') frapuccinos.push(nuevoProd);
+    
+    document.getElementById('inputNombreNuevoProducto').value = ''; document.getElementById('inputPrecioNuevoProducto').value = ''; renderizarProductos(); cambiosSinGuardar = true;
+}
+
+function modificarProductoAdmin() {
+    const selectVal = document.getElementById('selectProductoAdmin').value;
+    const nuevoPrecio = parseInt(document.getElementById('inputNuevoPrecio').value);
+    
+    if (!selectVal) return mostrarAlerta("Selecciona un producto para modificar.");
+    if (isNaN(nuevoPrecio)) return mostrarAlerta("Escribe un nuevo precio válido.");
+    
+    const [tipo, index] = selectVal.split('_'); const idx = parseInt(index);
+    
+    if (tipo === 'cafe') cafes[idx].precio = nuevoPrecio; else if (tipo === 'latte') lattes[idx].precio = nuevoPrecio; else if (tipo === 'batido') batidos[idx].precio = nuevoPrecio; else if (tipo === 'frap') frapuccinos[idx].precio = nuevoPrecio;
+    
+    document.getElementById('inputNuevoPrecio').value = ''; renderizarProductos(); cambiosSinGuardar = true; mostrarAlerta("Precio actualizado. Recuerda guardar los cambios abajo.");
+}
+
+function eliminarProducto() {
+    const selectVal = document.getElementById('selectProductoAdmin').value;
+    if (!selectVal) return mostrarAlerta("Selecciona un producto para eliminar.");
+    
+    const [tipo, index] = selectVal.split('_'); const idx = parseInt(index); let nombreProducto = "";
+    if (tipo === 'cafe') nombreProducto = cafes[idx].nombre; else if (tipo === 'latte') nombreProducto = lattes[idx].nombre; else if (tipo === 'batido') nombreProducto = batidos[idx].nombre; else if (tipo === 'frap') nombreProducto = frapuccinos[idx].nombre;
+
+    if(confirm(`¿Eliminar "${nombreProducto}" del menú?`)) {
+        if (tipo === 'cafe') cafes.splice(idx, 1); else if (tipo === 'latte') lattes.splice(idx, 1); else if (tipo === 'batido') batidos.splice(idx, 1); else if (tipo === 'frap') frapuccinos.splice(idx, 1);
+        renderizarProductos(); cambiosSinGuardar = true;
+    }
+}
+
+function intentarCambiarClave(tipo) {
+    let inputId = tipo === 'cajero' ? 'inputNuevaClaveCajero' : (tipo === 'admin' ? 'inputNuevaClaveAdmin' : 'inputNuevoCodigoMaestro');
+    let nueva = document.getElementById(inputId).value.trim();
+    if(!nueva) return mostrarAlerta("Escribe el nuevo valor.");
+    mostrarModal("Confirmar Cambio", `<p>¿Seguro que deseas cambiar ${tipo === 'maestro' ? 'el CÓDIGO MAESTRO' : 'la clave de ' + tipo.toUpperCase()}?</p><label>Ingresa el CÓDIGO MAESTRO ACTUAL para autorizar:</label><div class="input-group"><input type="password" id="codigoAutorizacion" placeholder="Código maestro actual..."><label class="toggle-password" title="Mostrar contraseña"><input type="checkbox" onchange="togglePassword('codigoAutorizacion', this)"> Ver</label></div>`, `<button onclick="ejecutarCambioClave('${tipo}', '${nueva}')">Confirmar Cambio</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function ejecutarCambioClave(tipo, nueva) {
+    const input = document.getElementById('codigoAutorizacion');
+    if (input.value === codigoMaestro) {
+        let inputId = tipo === 'cajero' ? 'inputNuevaClaveCajero' : (tipo === 'admin' ? 'inputNuevaClaveAdmin' : 'inputNuevoCodigoMaestro');
+        if(tipo === 'cajero') { claveCajero = nueva; localStorage.setItem('pass_cajero', claveCajero); } else if(tipo === 'admin') { claveAdmin = nueva; localStorage.setItem('pass_admin', claveAdmin); } else { codigoMaestro = nueva; localStorage.setItem('codigo_maestro', codigoMaestro); }
+        document.getElementById(inputId).value = ''; cerrarModalConfirmacion(); mostrarAlerta("Cambio realizado exitosamente.");
+    } else { input.value = ""; mostrarAlerta("Código maestro incorrecto."); }
+}
+
+function confirmarGuardado() {
+    if (!cambiosSinGuardar) { return mostrarAlerta("No se han realizado cambios nuevos para guardar."); }
+    mostrarModal("Guardar Cambios", `<p style="text-align:center;">¿Estás seguro que deseas guardar todos los cambios realizados en el menú y los clientes?</p>`, `<button onclick="ejecutarGuardadoGlobal()">Sí, Guardar</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function ejecutarGuardadoGlobal() {
+    const nuevaOferta = document.getElementById('inputOferta').value.trim();
+    if (nuevaOferta) localStorage.setItem('oferta_mely', nuevaOferta); else localStorage.removeItem('oferta_mely');
+    
+    localStorage.setItem('cafes_mely', JSON.stringify(cafes)); 
+    localStorage.setItem('lattes_mely', JSON.stringify(lattes)); 
+    localStorage.setItem('batidos_mely', JSON.stringify(batidos)); 
+    localStorage.setItem('frapuccinos_mely', JSON.stringify(frapuccinos)); 
+    localStorage.setItem('ofertas_especiales_mely', JSON.stringify(ofertasEspeciales)); 
+    localStorage.setItem('clientes_mely', JSON.stringify(clientesDB)); 
+    localStorage.setItem('vip_mely', JSON.stringify(clientesVIP));
+    
+    // --- NUEVO: Descargar archivo datos.json para GitHub ---
+    const datosParaExportar = {
+        cafes: cafes,
+        lattes: lattes,
+        batidos: batidos,
+        frapuccinos: frapuccinos,
+        ofertasEspeciales: ofertasEspeciales,
+        oferta: localStorage.getItem('oferta_mely') || ""
+    };
+
+    const blob = new Blob([JSON.stringify(datosParaExportar, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'datos.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    cambiosSinGuardar = false; 
+    cerrarModalConfirmacion(); 
+    mostrarAlerta("¡Cambios guardados! Se ha descargado el archivo 'datos.json'. Súbelo a tu repositorio de GitHub para que los clientes vean los cambios.");
+    renderizarProductos(); 
+    renderizarOfertas();
+}
+
+function intentarCerrarAdmin() {
+    if (cambiosSinGuardar) { if (!confirm("Tienes cambios sin guardar. ¿Estás seguro que deseas cerrar el panel sin guardar?")) { return; } }
+    document.getElementById('modalAdmin').style.display = 'none';
+}
+
+function abrirAdmin() {
+    mostrarModal("Acceso Administrador", `<label>Contraseña de Administrador:</label><div class="input-group"><input type="password" id="passLoginAdmin" placeholder="Contraseña..."><label class="toggle-password" title="Mostrar contraseña"><input type="checkbox" onchange="togglePassword('passLoginAdmin', this)"> Ver</label></div>`, `<button onclick="verificarLoginAdmin()">Entrar</button><button onclick="cerrarModalConfirmacion()" class="btn-cerrar">Cancelar</button>`);
+}
+
+function verificarLoginAdmin() {
+    const input = document.getElementById('passLoginAdmin');
+    if (input.value === claveAdmin) {
+        document.getElementById('inputOferta').value = localStorage.getItem('oferta_mely') || ''; document.getElementById('inputNombreVIP').value = ''; document.getElementById('inputNuevaClaveCajero').value = ''; document.getElementById('inputNuevaClaveAdmin').value = ''; document.getElementById('inputNuevoCodigoMaestro').value = '';
+        cambiosSinGuardar = false; cerrarModalConfirmacion(); document.getElementById('modalAdmin').style.display = 'flex'; renderizarListaOfertasAdmin();
+    } else { input.value = ""; mostrarAlerta("Contraseña incorrecta."); }
+}
+
+// Inicialización
+renderizarProductos(); 
+renderizarOfertas(); 
+actualizarSellos();
+cargarDatosDesdeGitHub(); // Carga los datos más recientes de GitHub si hay internet
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => { console.log("Modo offline activado."); }).catch(err => console.log("Error al activar offline:", err));
+}
+    </script>
+</body>
+</html>

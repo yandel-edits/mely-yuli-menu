@@ -1,0 +1,37 @@
+{
+  "cafes": [
+    { "nombre": "Espresso", "precio": 400 }, { "nombre": "Cortadito", "precio": 500 },
+    { "nombre": "Bombón", "precio": 700 }, { "nombre": "Capuccino", "precio": 650 },
+    { "nombre": "Capuccino extra canela", "precio": 800 }, { "nombre": "Capuccino Moka", "precio": 800 },
+    { "nombre": "Capuccino Vainilla", "precio": 800 }, { "nombre": "Capuccino Nutella", "precio": 800 },
+    { "nombre": "Dalgona", "precio": 1700 }, { "nombre": "Dalgona-vainilla", "precio": 1800 },
+    { "nombre": "Dalgona Maní", "precio": 2000 }, { "nombre": "Café español", "precio": 1700 }
+  ],
+  "lattes": [
+    { "nombre": "Coffe-latte", "precio": 1900 }, { "nombre": "Latte nutella", "precio": 1700 },
+    { "nombre": "Latte moka", "precio": 1650 }, { "nombre": "Latte vainilla", "precio": 1600 },
+    { "nombre": "Latte frutos del bosque", "precio": 1700 }, { "nombre": "Latte banana", "precio": 1550 },
+    { "nombre": "Latte avellana", "precio": 1700 }, { "nombre": "Latte caramelo", "precio": 1650 },
+    { "nombre": "Latte canela", "precio": 1700 }
+  ],
+  "batidos": [
+    { "nombre": "Banana", "precio": 2200 }, { "nombre": "Avellana", "precio": 2300 },
+    { "nombre": "Frutos del bosque", "precio": 2450 }, { "nombre": "Choco-nutella", "precio": 2400 },
+    { "nombre": "Choco-canela", "precio": 2300 }, { "nombre": "Fresa-banana", "precio": 2450 },
+    { "nombre": "Fresa", "precio": 2300 }, { "nombre": "Maní", "precio": 2600 }, 
+    { "nombre": "Choco-maní", "precio": 2600 }, { "nombre": "Vainilla", "precio": 2250 }, 
+    { "nombre": "Choco-avellana", "precio": 2450 }, { "nombre": "Naranja piña", "precio": 2300 },
+    { "nombre": "Almendra", "precio": 2300 }, { "nombre": "Choco-Almendra", "precio": 2450 }, 
+    { "nombre": "✨ Mantecado", "precio": 2300, "nuevo": true }, 
+    { "nombre": "✨ Pistacho", "precio": 2300, "nuevo": true }
+  ],
+  "frapuccinos": [
+    { "nombre": "Frapuccino simple", "precio": 2400 }, { "nombre": "Frapu. Nutella", "precio": 2400 },
+    { "nombre": "Frapu. Frutos del bosque", "precio": 2400 }, { "nombre": "Frapu. Avellana-moka", "precio": 2400 },
+    { "nombre": "Frapu. Canela", "precio": 2400 }, { "nombre": "Frapu. Banana", "precio": 2400 },
+    { "nombre": "Frapu. Caramelo", "precio": 2400 }, { "nombre": "Frapu. Moka", "precio": 2400 },
+    { "nombre": "Frapu. Vainilla", "precio": 2400 }
+  ],
+  "ofertasEspeciales": [],
+  "oferta": ""
+}
